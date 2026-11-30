@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#            COPYRIGHT: UNIVERSITE EUROPEENNE DE BRETAGNE                #
 //#                                                                        #
 //##########################################################################
-
-#ifndef Q_FWF_DISCLAIMER_DLG_H
-#define Q_FWF_DISCLAIMER_DLG_H
 
 #include <QDialog>
 
@@ -41,5 +40,3 @@ private:
 
     Ui::DisclaimerDialog* m_ui;
 };
-
-#endif // Q_FWF_DISCLAIMER_DLG_H

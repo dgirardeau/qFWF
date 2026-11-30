@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef FWF_PLUGIN_COMMANDS_HEADER
-#define FWF_PLUGIN_COMMANDS_HEADER
 
 #include <ccCommandLineInterface.h>
 
@@ -394,5 +393,3 @@ struct CommandComputeOrthoFWF : public ccCommandLineInterface::Command
 		return true;
 	}
 };
-
-#endif //LAS_FWF_IO_PLUGIN_COMMANDS_HEADER

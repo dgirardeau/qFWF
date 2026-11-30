@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef COMPUTE_ORTHO_WF_DIALOG_HEADER
-#define COMPUTE_ORTHO_WF_DIALOG_HEADER
 
 #include <ui_ComputeOrthoWFDialog.h>
 
@@ -93,5 +92,3 @@ protected: //members
 	//! Projected grid
 	QSharedPointer<FWFGrid> m_grid;
 };
-
-#endif //COMPUTE_ORTHO_WF_DIALOG_HEADER

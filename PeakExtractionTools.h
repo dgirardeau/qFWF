@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef PEAK_EXTRACTION_TOOLS_HEADER
-#define PEAK_EXTRACTION_TOOLS_HEADER
 
 //Local
 #include "FWFGrid.h"
@@ -39,5 +38,3 @@ public:
 											double minVal = 0,
 											ccMainAppInterface* app = 0);
 };
-
-#endif //PEAK_EXTRACTION_TOOLS_HEADER

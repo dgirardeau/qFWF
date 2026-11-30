@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef Q_FWF_PEAK_DETECTOR_INTERFACE_HEADER
-#define Q_FWF_PEAK_DETECTOR_INTERFACE_HEADER
 
 //qCC_db
 #include <ccWaveform.h>
@@ -79,5 +78,3 @@ public: //helpers
 								double sigma = 1.0);
 
 };
-
-#endif //Q_FWF_PEAK_DETECTOR_INTERFACE_HEADER

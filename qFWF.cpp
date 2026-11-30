@@ -33,7 +33,7 @@
 #include <ccProgressDialog.h>
 
 //qPDALIO
-#include "../../core/IO/qLASIO/include/LasDetails.h"
+#include "../../IO/qLASIO/include/LasDetails.h"
 
 //Qt
 #include <QtGui>

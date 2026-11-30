@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef FWF_GRID_HEADER
-#define FWF_GRID_HEADER
 
 //CCLib
 #include <CCGeom.h>
@@ -174,5 +173,3 @@ protected:
 	//! Whether the grid is valid/up-to-date
 	bool valid;
 };
-
-#endif //FWF_GRID_HEADER

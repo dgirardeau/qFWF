@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -15,9 +17,6 @@
 //#                                                                        #
 //##########################################################################
 
-#ifndef Q_FWF_PEAK_DETECTOR_NAIVE_HEADER
-#define Q_FWF_PEAK_DETECTOR_NAIVE_HEADER
-
 #include "FWFPeakDetectorInterface.h"
 
 //! Naive peak detector
@@ -33,5 +32,3 @@ public:
 	virtual bool detectPeaks(std::vector<Peak>& peaks, const std::vector<double>& values, const BaseParameters& baseParameters) override;
 
 };
-
-#endif //Q_FWF_PEAK_DETECTOR_NAIVE_HEADER

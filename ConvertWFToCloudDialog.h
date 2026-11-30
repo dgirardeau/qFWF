@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef CONVERT_WF_TO_CLOUD_DIALOG_HEADER
-#define CONVERT_WF_TO_CLOUD_DIALOG_HEADER
 
 #include <ui_ConvertWFToCloudDialog.h>
 
@@ -35,5 +34,3 @@ public:
 		setupUi(this);
 	}
 };
-
-#endif //CONVERT_WF_TO_CLOUD_DIALOG_HEADER

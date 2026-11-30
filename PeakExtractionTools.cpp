@@ -29,7 +29,7 @@
 #include <ccProgressDialog.h>
 
 //qPDALIO
-#include "../../core/IO/qPDALIO/include/LASFields.h"
+#include "../../IO/qPDALIO/include/LASFields.h"
 
 //Qt
 #include <QCoreApplication>

@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef PEAK_DETECTION_DIALOG_HEADER
-#define PEAK_DETECTION_DIALOG_HEADER
 
 #include <ui_PeakDetectionDialog.h>
 
@@ -38,5 +37,3 @@ public:
 	void loadSettings();
 	void saveSettings();
 };
-
-#endif //PEAK_DETECTION_DIALOG_HEADER

@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -15,9 +17,6 @@
 //#                                                                        #
 //##########################################################################
 
-#ifndef Q_FWF_PEAK_DETECTOR_NLS_GAUSS_HEADER
-#define Q_FWF_PEAK_DETECTOR_NLS_GAUSS_HEADER
-
 #include "FWFPeakDetectorInterface.h"
 
 //! Peak detector based on Non-linear Least Squares (Levenberg-Marquardt) fit of a Gaussian mixture
@@ -32,7 +31,7 @@ public:
 	virtual QString type() const { return Type(); }
 	virtual bool detectPeaks(std::vector<Peak>& peaks, const std::vector<double>& values, const BaseParameters& baseParameters) override;
 
-	//!¨Parameters
+	//! Parameters
 	struct SpecificParameters
 	{
 		//! Initial smoothing step (optional)
@@ -53,4 +52,3 @@ protected:
 	SpecificParameters m_specificParameters;
 };
 
-#endif //Q_FWF_PEAK_DETECTOR_NLS_GAUSS_HEADER

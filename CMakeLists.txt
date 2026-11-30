@@ -14,21 +14,21 @@ if (INSTALL_QFWF_PLUGIN)
 	target_link_libraries(${PROJECT_NAME} LASzip::LASzip)
 
 	target_sources( ${PROJECT_NAME} PRIVATE
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/src/LasVlr.cpp
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/src/LasDetails.cpp
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/src/LasScalarField.cpp
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/src/CopcLoader.cpp
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/include/LasVlr.h
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/src/LasVlr.cpp
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/src/LasDetails.cpp
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/src/LasScalarField.cpp
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/src/CopcLoader.cpp
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/include/LasVlr.h
 	)
 	target_include_directories( ${PROJECT_NAME} PRIVATE
-		${CMAKE_CURRENT_LIST_DIR}/../../core/IO/qLASIO/include
+		${CMAKE_CURRENT_LIST_DIR}/../../IO/qLASIO/include
 	)
 
 	include( CMakePolicies NO_POLICY_SCOPE )
 
 	#As we are going to re-use several components of the main qCC project
 	#we define its sources path relatively to the plugin's dir
-	set(CloudCompare_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../qCC)
+	set(CloudCompare_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../qCC)
 
 	#include the whole CC directory (easier)
 	include_directories( ${CloudCompare_SOURCE_DIR} )

@@ -1,3 +1,5 @@
+#pragma once
+
 //##########################################################################
 //#                                                                        #
 //#                       CLOUDCOMPARE PLUGIN: qFWF                        #
@@ -14,9 +16,6 @@
 //#                         COPYRIGHT: OSUR / CNRS                         #
 //#                                                                        #
 //##########################################################################
-
-#ifndef ORTHO_WF_TOOLS_HEADER
-#define ORTHO_WF_TOOLS_HEADER
 
 //Local
 #include "FWFGrid.h"
@@ -56,5 +55,3 @@ public:
 												ccMainAppInterface* app = 0);
 
 };
-
-#endif //ORTHO_WF_TOOLS_HEADER
