@@ -18,7 +18,7 @@
 #include "FWFPeakDetectorNaive.h"
 
 //system
-#include <assert.h>
+#include <cassert>
 
 bool FWFPeakDetectorNaive::detectPeaks(	std::vector<Peak>& peakPositions,
 										const std::vector<double>& values,
@@ -42,7 +42,7 @@ bool FWFPeakDetectorNaive::detectPeaks(	std::vector<Peak>& peakPositions,
 				if (values[i] > values[i + 1])
 				{
 					//peak
-					peakPositions.push_back(Peak(static_cast<double>(i), values[i]));
+					peakPositions.emplace_back(static_cast<double>(i), values[i]);
 					plateauStart = 0;
 				}
 				else if (values[i] == values[i + 1])
@@ -59,7 +59,7 @@ bool FWFPeakDetectorNaive::detectPeaks(	std::vector<Peak>& peakPositions,
 			else if (plateauStart != 0 && values[i] < values[i - 1])
 			{
 				//end of the plateau: we take the middle
-				peakPositions.push_back(Peak(static_cast<double>((i + plateauStart) / 2), values[i - 1]));
+				peakPositions.emplace_back(static_cast<double>((i + plateauStart) / 2), values[i - 1]);
 				plateauStart = 0;
 			}
 		}

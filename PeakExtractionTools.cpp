@@ -35,6 +35,7 @@
 #include <QCoreApplication>
 #include <QMainWindow>
 #include <QAtomicInt>
+#include <memory>
 
 struct PeakInfo
 {
@@ -42,7 +43,7 @@ struct PeakInfo
 		: pointIndex(0)
 		, returnNumber(1)
 	{}
-	
+
 	PeakInfo(const FWFPeakDetectorInterface::Peak& p, unsigned index, uint8_t rn)
 		: peak(p)
 		, pointIndex(index)
@@ -67,7 +68,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		assert(false);
 		return nullptr;
 	}
-	
+
 	//number of points
 	if (inputCloud->size() == 0 || !inputCloud->hasFWF())
 	{
@@ -203,7 +204,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 
 		detectedPeaks.resize(peakCount);
 
-		outputCloud.reset(new ccPointCloud(inputCloud->getName() + ".reprocessed"));
+		outputCloud = std::make_unique<ccPointCloud>(inputCloud->getName() + ".reprocessed");
 		ccScalarField::Shared intensitySF = std::make_shared<ccScalarField>(LAS_FIELD_NAMES[LAS_INTENSITY]);
 		outputCloud->addScalarField(intensitySF);
 		ccScalarField::Shared returnNumberSF;
@@ -264,7 +265,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 
 		outputCloud->waveforms().shrink_to_fit();
 		outputCloud->shrinkToFit();
-		
+
 		outputCloud->setGlobalShift(inputCloud->getGlobalShift());
 		outputCloud->setGlobalScale(inputCloud->getGlobalScale());
 		outputCloud->setMetaData(inputCloud->metaData(), true);

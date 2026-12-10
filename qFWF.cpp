@@ -209,7 +209,7 @@ void qFWF::doConvertWFToCloudAction()
 	size_t valueCount = 0;
 	{
 		//update the progress dialog
-		CCCoreLib::NormalizedProgress nProgress(&pDlg, static_cast<unsigned>(cloud->size()));
+		CCCoreLib::NormalizedProgress nProgress(&pDlg, cloud->size());
 		pDlg.setValue(0);
 		pDlg.setWindowTitle("FWF");
 		pDlg.setLabelText("Counting candidates...");
@@ -270,7 +270,7 @@ void qFWF::doConvertWFToCloudAction()
 	//now we can create the cloud
 	{
 		//update the progress dialog
-		CCCoreLib::NormalizedProgress nProgress(&pDlg, static_cast<unsigned>(cloud->size()));
+		CCCoreLib::NormalizedProgress nProgress(&pDlg, cloud->size());
 		pDlg.setValue(0);
 		pDlg.setWindowTitle("FWF");
 		pDlg.setLabelText("Exporting candidates...");
@@ -413,7 +413,7 @@ void qFWF::doExtractNewPeaks()
 	s_minPeakVal = pdDlg.minAmplitudeDoubleSpinBox->value();
 	s_peakDetectorIndex = pdDlg.echoDetectorComboBox->currentIndex();
 	s_maxReturnCount = pdDlg.maxReturnCountSpinBox->value();
-	
+
 	//peak detector
 	FWFPeakDetectorInterface* detector = nullptr;
 	switch (s_peakDetectorIndex)
@@ -430,7 +430,7 @@ void qFWF::doExtractNewPeaks()
 			m_app->dispToConsole("Internal error: invalid peak detector", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
 		return;
 	}
-	
+
 	ccPointCloud* outputCloud = PeakExtractionTools::ExtractNewPeaks(cloud, detector, s_maxReturnCount, s_minPeakVal, m_app);
 	if (outputCloud)
 	{

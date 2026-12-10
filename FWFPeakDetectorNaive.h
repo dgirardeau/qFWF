@@ -28,7 +28,7 @@ public:
 	static QString Type() { return "NAIVE"; }
 
 	//inherited from FWFPeakDetectorInterface
-	virtual QString type() const { return Type(); }
-	virtual bool detectPeaks(std::vector<Peak>& peaks, const std::vector<double>& values, const BaseParameters& baseParameters) override;
+	QString type() const override { return Type(); }
+	bool detectPeaks(std::vector<Peak>& peakPositions, const std::vector<double>& values, const BaseParameters& baseParameters) override;
 
 };

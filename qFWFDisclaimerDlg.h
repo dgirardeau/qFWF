@@ -30,7 +30,7 @@ class qFWFDisclaimerDlg : public QDialog
 {
 public:
     qFWFDisclaimerDlg(QWidget* parent = nullptr);
-    ~qFWFDisclaimerDlg();
+    ~qFWFDisclaimerDlg() override;
 
     static bool show(ccMainAppInterface* app);
 

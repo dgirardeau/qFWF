@@ -35,6 +35,7 @@
 //Qt
 #include <QSettings>
 #include <QMainWindow>
+#include <algorithm>
 
 #include <LasVlr.h>
 
@@ -435,11 +436,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 
 	//set the gain and offset automatically
 	descriptor.digitizerOffset = rangeMin;
-	if (descriptor.digitizerOffset > 0)
-	{
-		//auto-shift to 0
-		descriptor.digitizerOffset = 0;
-	}
+	descriptor.digitizerOffset = std::min<double>(descriptor.digitizerOffset, 0);
 	descriptor.digitizerGain = (rangeMax - descriptor.digitizerOffset) / (1 << descriptor.bitsPerSample);
 
 	//compute the right sampling rate
@@ -471,7 +468,6 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 																this,
 																m_app);
 
-	delete detector;
 	detector = nullptr;
 
 	if (cloud)

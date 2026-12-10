@@ -28,8 +28,8 @@ public:
 	static QString Type() { return "NLS_GAUSS"; }
 
 	//inherited from FWFPeakDetectorInterface
-	virtual QString type() const { return Type(); }
-	virtual bool detectPeaks(std::vector<Peak>& peaks, const std::vector<double>& values, const BaseParameters& baseParameters) override;
+	QString type() const override { return Type(); }
+	bool detectPeaks(std::vector<Peak>& peakPositions, const std::vector<double>& values, const BaseParameters& baseParameters) override;
 
 	//! Parameters
 	struct SpecificParameters
@@ -51,4 +51,3 @@ protected:
 	//! Parameters
 	SpecificParameters m_specificParameters;
 };
-

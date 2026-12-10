@@ -34,6 +34,7 @@
 //Qt
 #include <QCoreApplication>
 #include <QMainWindow>
+#include <memory>
 
 #if defined(_OPENMP)
 #include <omp.h>
@@ -45,14 +46,14 @@ Tuple3ui OrthoWFTools::ComputeGridSize(const ccBBox& box, double hGridStep, doub
 	{
 		assert(false);
 		//invalid box
-		return Tuple3ui(0, 0, 0);
+		return {0, 0, 0};
 	}
 
 	CCVector3d boxDiag = CCVector3d::fromArray(box.maxCorner().u) - CCVector3d::fromArray(box.minCorner().u);
 	if (boxDiag.x <= 0 || boxDiag.y <= 0 || boxDiag.z <= 0)
 	{
 		//invalid box
-		return Tuple3ui(0, 0, 0);
+		return {0, 0, 0};
 	}
 
 	//DGM: we now use the 'PixelIsArea' convention (the height value is computed at the grid cell center)
@@ -101,7 +102,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 		for (unsigned z = 0; z < grid.size().z; ++z)
 		{
 			const FWFGrid::Slice& slice = grid.getSlice(z);
-			const FWFGrid::CellType* _cell = &(slice[0]);
+			const FWFGrid::CellType* _cell = slice.data();
 
 			Tuple3i currentVoxel(0, 0, static_cast<int>(z));
 			for (unsigned y = 0; y < grid.size().y; ++y)
@@ -332,7 +333,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 		detectedPeaks.resize(peakCount);
 
 		//reserve memory for the points
-		cloud.reset(new ccPointCloud("Grid2FWF"));
+		cloud = std::make_unique<ccPointCloud>("Grid2FWF");
 		ccScalarField::Shared intensitySF = std::make_shared<ccScalarField>(LasNames::Intensity);
 		cloud->addScalarField(intensitySF);
 		ccScalarField::Shared returnNumberSF;
@@ -585,11 +586,11 @@ ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*
 	if (!cloud || !cloud->hasFWF())
 	{
 		assert(false);
-		return ccBBox();
+		return {};
 	}
 
 	//update the progress dialog
-	CCCoreLib::NormalizedProgress nProgress(pDlg, static_cast<unsigned>(cloud->size()));
+	CCCoreLib::NormalizedProgress nProgress(pDlg, cloud->size());
 	if (pDlg)
 	{
 		pDlg->setWindowTitle("FWF");
@@ -604,7 +605,7 @@ ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*
 		if (pDlg && !nProgress.oneStep())
 		{
 			//process cancelled by the user
-			return ccBBox();
+			return {};
 		}
 
 		const ccWaveformProxy& w = cloud->waveformProxy(pi);
