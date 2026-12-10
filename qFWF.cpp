@@ -43,13 +43,13 @@
 #include <QMainWindow>
 #include <QInputDialog>
 
-qFWF::qFWF(QObject* parent/*=0*/)
+qFWF::qFWF(QObject* parent/*=nullptr*/)
 	: QObject(parent)
 	, ccStdPluginInterface(":/CC/plugin/qFWF/info.json")
-	, m_convertWFToCloudAction(0)
-	, m_computeOrthoWFAction(0)
-	, m_extractNewPeaksAction(0)
-	, m_testPeakExtractionAction(0)
+	, m_convertWFToCloudAction(nullptr)
+	, m_computeOrthoWFAction(nullptr)
+	, m_extractNewPeaksAction(nullptr)
+	, m_testPeakExtractionAction(nullptr)
 {
 }
 
@@ -391,7 +391,7 @@ void qFWF::doExtractNewPeaks()
 	static int s_peakDetectorIndex = 1;
 	static int s_maxReturnCount = 2;
 
-	PeakDetectionDialog pdDlg(m_app ? m_app->getMainWindow() : 0);
+	PeakDetectionDialog pdDlg(m_app ? m_app->getMainWindow() : nullptr);
 
 	//load parameters
 	pdDlg.minAmplitudeDoubleSpinBox->setRange(rangeMin, rangeMax);
@@ -415,7 +415,7 @@ void qFWF::doExtractNewPeaks()
 	s_maxReturnCount = pdDlg.maxReturnCountSpinBox->value();
 	
 	//peak detector
-	FWFPeakDetectorInterface* detector = 0;
+	FWFPeakDetectorInterface* detector = nullptr;
 	switch (s_peakDetectorIndex)
 	{
 	case 0:

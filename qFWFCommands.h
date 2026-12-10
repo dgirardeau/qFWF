@@ -85,7 +85,7 @@ FWFPeakDetectorInterface* GetDetector(QString detectorType)
 	else
 	{
 		assert(false);
-		return 0;
+		return nullptr;
 	}
 }
 

@@ -25,9 +25,9 @@
 class ConvertWFToCloudDialog : public QDialog, public Ui::ConvertWFToCloudDialog
 {
 public:
-	
+
 	//! Default constructor
-	ConvertWFToCloudDialog(QWidget* parent = 0)
+	ConvertWFToCloudDialog(QWidget* parent = nullptr)
 		: QDialog(parent)
 		, Ui::ConvertWFToCloudDialog()
 	{

@@ -152,7 +152,7 @@ bool FWFGrid::computeRange(ValueType& minVal, ValueType& maxVal) const
 bool FWFGrid::project(ccPointCloud* cloud,
 						double radius,
 						InterpolationMethod interpMethod,
-						QWidget* progressDialogParent/*=0*/)
+						QWidget* progressDialogParent/*=nullptr*/)
 {
 	if (!cloud || !cloud->hasFWF())
 	{
@@ -161,7 +161,7 @@ bool FWFGrid::project(ccPointCloud* cloud,
 	}
 
 	//progress dialog
-	QScopedPointer<ccProgressDialog> pDlg(0);
+	QScopedPointer<ccProgressDialog> pDlg(nullptr);
 	if (progressDialogParent)
 	{
 		pDlg.reset(new ccProgressDialog(true, progressDialogParent));

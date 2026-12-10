@@ -38,12 +38,12 @@
 
 #include <LasVlr.h>
 
-ComputeOrthoWFDialog::ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent/*=0*/)
+ComputeOrthoWFDialog::ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent/*=nullptr*/)
 	: QDialog(parent)
 	, Ui::ComputeOrthoWFDialog()
 	, m_app(app)
-	, m_cloud(0)
-	, m_bbEditorDlg(0)
+	, m_cloud(nullptr)
+	, m_bbEditorDlg(nullptr)
 {
 	setupUi(this);
 	bool showBoxAxes = true;
@@ -102,7 +102,7 @@ void ComputeOrthoWFDialog::saveSettings() const
 	settings.endGroup();
 }
 
-bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/*=0*/)
+bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/*=nullptr*/)
 {
 	m_cloud = cloud;
 	m_bbEditorDlg->setBaseBBox(ccBBox());
@@ -127,7 +127,7 @@ bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/
 		if (!fwfBBox.isValid())
 		{
 			//process cancelled by the user
-			m_cloud = 0;
+			m_cloud = nullptr;
 			return false;
 		}
 
@@ -397,7 +397,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 	s_numberOfSamples = pdDlg.sampleCountSpinBox->value();
 
 	//peak detector
-	FWFPeakDetectorInterface* detector = 0;
+	FWFPeakDetectorInterface* detector = nullptr;
 	switch (s_peakDetectorIndex)
 	{
 	case 0:
@@ -472,7 +472,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 																m_app);
 
 	delete detector;
-	detector = 0;
+	detector = nullptr;
 
 	if (cloud)
 	{

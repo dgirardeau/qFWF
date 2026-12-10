@@ -58,14 +58,14 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 													FWFPeakDetectorInterface* detector,
 													int maxReturnCount,
 													double minVal/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	if (!inputCloud || !detector)
 	{
 		if (app)
 			app->dispToConsole(QString("Internal error: invalid input").arg(minVal), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
 		assert(false);
-		return 0;
+		return nullptr;
 	}
 	
 	//number of points
@@ -73,7 +73,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 	{
 		if (app)
 			app->dispToConsole(QString("Cloud has no associated FWF data!"), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	//output cloud
@@ -113,7 +113,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 			{
 				if (app)
 					app->dispToConsole(QString("Cloud has no valid FWF data?!"), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-				return 0;
+				return nullptr;
 			}
 		}
 
@@ -122,7 +122,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		detectorParams.minIntensity = minVal;
 
 		//progress dialog
-		ccProgressDialog pDlg(app ? app->getMainWindow() : 0);
+		ccProgressDialog pDlg(app ? app->getMainWindow() : nullptr);
 		pDlg.setWindowTitle("Detecting new peaks");
 		pDlg.setAutoClose(false);
 		pDlg.setLabelText(QString("Waveforms: %1").arg(toProcess.size()));
@@ -198,7 +198,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		{
 			if (app)
 				app->dispToConsole("An error occurred", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-			return 0;
+			return nullptr;
 		}
 
 		detectedPeaks.resize(peakCount);
@@ -218,7 +218,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		{
 			if (app)
 				app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-			return 0;
+			return nullptr;
 		}
 
 		pDlg.setValue(0);
@@ -230,7 +230,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 			if (!nProgress.oneStep())
 			{
 				//process cancelled by the user
-				return 0;
+				return nullptr;
 			}
 			const FWFPeakDetectorInterface::Peak& peak = info.peak;
 
@@ -284,7 +284,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 	{
 		if (app)
 			app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	return outputCloud.release();

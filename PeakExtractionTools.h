@@ -36,5 +36,5 @@ public:
 											FWFPeakDetectorInterface* detector,
 											int maxReturnCount,
 											double minVal = 0,
-											ccMainAppInterface* app = 0);
+											ccMainAppInterface* app = nullptr);
 };

@@ -66,7 +66,7 @@ Tuple3ui OrthoWFTools::ComputeGridSize(const ccBBox& box, double hGridStep, doub
 
 ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 													double minVal/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	//count the number of valid cells
 	unsigned validCellCount = grid.countValidCells(minVal);
@@ -74,11 +74,11 @@ ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 	{
 		if (app)
 			app->dispToConsole(QString("Grid has no cell with a value above %1?!").arg(minVal), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	//create the cloud
-	ccPointCloud* cloud = 0;
+	ccPointCloud* cloud = nullptr;
 	{
 		cloud = new ccPointCloud("fwf_grid");
 		ccScalarField::Shared amplitudes = std::make_shared<ccScalarField>("Mean amplitude");
@@ -95,7 +95,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 			if (app)
 				app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
 			delete cloud;
-			return 0;
+			return nullptr;
 		}
 
 		for (unsigned z = 0; z < grid.size().z; ++z)
@@ -165,8 +165,8 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 													int maxReturnCount,
 													const WaveformDescriptor& descriptor,
 													double minVal/*=0*/,
-													QWidget* parentWidget/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													QWidget* parentWidget/*=nullptr*/,
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	if (!detector)
 	{
@@ -198,7 +198,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 		unsigned sliceSize = grid.size().x * grid.size().y;
 
 		//progress dialog
-		QScopedPointer<ccProgressDialog> pDlg(0);
+		QScopedPointer<ccProgressDialog> pDlg(nullptr);
 		if (parentWidget)
 		{
 			pDlg.reset(new ccProgressDialog(false, parentWidget));
@@ -580,7 +580,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 	return cloud.release();
 }
 
-ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*=0*/)
+ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*=nullptr*/)
 {
 	if (!cloud || !cloud->hasFWF())
 	{

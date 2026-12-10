@@ -53,7 +53,7 @@ bool qFWFDisclaimerDlg::show(ccMainAppInterface *app)
     if ( !s_disclaimerAccepted )
     {
         //if the user "cancels" it, then he refuses the disclaimer
-        s_disclaimerAccepted = qFWFDisclaimerDlg(app ? app->getMainWindow() : 0).exec();
+        s_disclaimerAccepted = qFWFDisclaimerDlg(app ? app->getMainWindow() : nullptr).exec();
     }
 
     return s_disclaimerAccepted;

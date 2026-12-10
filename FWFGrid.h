@@ -80,11 +80,11 @@ struct FWFGrid
 	bool project(	ccPointCloud* cloud,
 					double radius,
 					InterpolationMethod interpMethod,
-					QWidget* progressDialogParent = 0);
+					QWidget* progressDialogParent = nullptr);
 
 	//! Computes the max (mean) value
 	double computeMaxVal() const;
-	
+
 	//! Computes the range of (mean) values inside the grid
 	bool computeRange(ValueType& minVal, ValueType& maxVal) const;
 

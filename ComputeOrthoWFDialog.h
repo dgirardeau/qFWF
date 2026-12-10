@@ -44,12 +44,12 @@ class ComputeOrthoWFDialog : public QDialog, public Ui::ComputeOrthoWFDialog
 	Q_OBJECT
 
 public:
-	
+
 	//! Default constructor
-	ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent = 0);
+	ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent = nullptr);
 
 	//! Sets the associated cloud
-	bool setCloud(ccPointCloud* cloud, ccProgressDialog* progressDialog = 0);
+	bool setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg = nullptr);
 
 	static void ResetVlrsUsingOnlyOneDescriptor(const ccPointCloud* src, ccPointCloud* dst, const WaveformDescriptor& descriptor);
 
