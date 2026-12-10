@@ -102,7 +102,7 @@ bool FWFGrid::getColumnValues(unsigned x, unsigned y, std::vector<double>& value
 			return false;
 		}
 	}
-	
+
 	unsigned posInSlice = x + y * m_size.x;
 	for (unsigned z = 0; z < m_size.z; ++z)
 	{

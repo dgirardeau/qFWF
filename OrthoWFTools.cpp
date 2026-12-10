@@ -148,7 +148,7 @@ struct PeakInfo
 		: xy(-1)
 		, returnNumber(1)
 	{}
-	
+
 	PeakInfo(const FWFPeakDetectorInterface::Peak& p, int pos, uint8_t rn)
 		: peak(p)
 		, xy(pos)
@@ -175,7 +175,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 		assert(false);
 		return nullptr;
 	}
-	
+
 	//count the number of valid cells
 	unsigned validCellCount = grid.countValidCells(minVal);
 	if (validCellCount == 0)
@@ -330,7 +330,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 			return nullptr;
 		}
 		detectedPeaks.resize(peakCount);
-		
+
 		//reserve memory for the points
 		cloud.reset(new ccPointCloud("Grid2FWF"));
 		ccScalarField::Shared intensitySF = std::make_shared<ccScalarField>(LasNames::Intensity);
@@ -418,7 +418,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 			}
 
 			const FWFPeakDetectorInterface::Peak& peak = peakInfo.peak;
-			
+
 			//add the peak point
 			CCVector3d P = columnOrigin;
 			P.z -= peak.x * grid.steps().z;

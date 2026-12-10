@@ -59,7 +59,7 @@ struct FWFGrid
 		, m_minCorner(0, 0, 0)
 		, valid(false)
 	{}
-	
+
 	//! Destructor
 	virtual ~FWFGrid() { clear(); }
 

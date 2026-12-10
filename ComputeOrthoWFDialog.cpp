@@ -382,7 +382,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 	pdDlg.maxReturnCountSpinBox->setValue(s_maxReturnCount);
 	pdDlg.bpsComboBox->setCurrentIndex(s_bpsMode);
 	pdDlg.sampleCountSpinBox->setValue(s_numberOfSamples);
-	
+
 	if (!pdDlg.exec())
 	{
 		//process cancelled by the user

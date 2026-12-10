@@ -82,7 +82,7 @@ protected: //members
 
 	//! Application interface
 	ccMainAppInterface* m_app;
-	
+
 	//! Associated cloud
 	ccPointCloud* m_cloud;
 
