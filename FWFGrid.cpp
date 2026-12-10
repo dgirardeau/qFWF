@@ -4,7 +4,7 @@
 #include <ccPointCloud.h>
 #include <ccProgressDialog.h>
 
-//Qt
+// Qt
 #include <QCoreApplication>
 
 bool FWFGrid::init(	const Tuple3ui& size,

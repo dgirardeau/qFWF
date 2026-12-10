@@ -17,31 +17,37 @@
 
 #include "qFWF.h"
 
-//local
-#include "ConvertWFToCloudDialog.h"
+// Local
 #include "ComputeOrthoWFDialog.h"
-#include "PeakExtractionTools.h"
-#include "PeakDetectionDialog.h"
-#include "FWFPeakDetectorNaive.h"
+#include "ConvertWFToCloudDialog.h"
 #include "FWFPeakDetectorNLSGauss.h"
+#include "FWFPeakDetectorNaive.h"
+#include "PeakDetectionDialog.h"
+#include "PeakExtractionTools.h"
 #include "qFWFCommands.h"
 #include "qFWFDisclaimerDlg.h"
 
-//qCC_db
+// qCC_db
 #include <ccPointCloud.h>
-#include <ccScalarField.h>
 #include <ccProgressDialog.h>
+#include <ccScalarField.h>
 
-//qPDALIO
+// qLASIO
 #include "../../IO/qLASIO/include/LasDetails.h"
 
-//Qt
-#include <QtGui>
-#include <QtCore>
+// Qt
 #include <QApplication>
-#include <QMessageBox>
-#include <QMainWindow>
+#include <QCoreApplication>
+#include <QFile>
+#include <QIcon>
 #include <QInputDialog>
+#include <QList>
+#include <QLocale>
+#include <QMainWindow>
+#include <QMessageBox>
+#include <QObject>
+#include <QString>
+#include <QTextStream>
 
 qFWF::qFWF(QObject* parent/*=nullptr*/)
 	: QObject(parent)

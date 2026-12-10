@@ -17,19 +17,21 @@
 //#                                                                        #
 //##########################################################################
 
+// CCPluginAPI
 #include <ccCommandLineInterface.h>
 
-//Local
-#include "PeakExtractionTools.h"
-#include "FWFPeakDetectorNaive.h"
-#include "FWFPeakDetectorNLSGauss.h"
-#include "OrthoWFTools.h"
+// Local
 #include "ComputeOrthoWFDialog.h"
+#include "FWFPeakDetectorNLSGauss.h"
+#include "FWFPeakDetectorNaive.h"
+#include "OrthoWFTools.h"
+#include "PeakExtractionTools.h"
 
-//qCC_io
-#include "BinFilter.h"
+// qCC_io
+#include <BinFilter.h>
 
-//Qt
+// Qt
+#include <QFile>
 #include <QSettings>
 
 //Commands

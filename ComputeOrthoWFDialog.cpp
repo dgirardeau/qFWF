@@ -17,27 +17,32 @@
 
 #include "ComputeOrthoWFDialog.h"
 
-//local
-#include "OrthoWFTools.h"
-#include "FWFPeakDetectorNaive.h"
+// Local
 #include "FWFPeakDetectorNLSGauss.h"
+#include "FWFPeakDetectorNaive.h"
+#include "OrthoWFTools.h"
 #include "PeakDetectionDialog.h"
 
-//qCC
-#include <ccBoundingBoxEditorDlg.h>
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qCC_db
+// qCC
+#include <ccBoundingBoxEditorDlg.h>
+
+// qCC_db
 #include <ccPointCloud.h>
 #include <ccProgressDialog.h>
 #include <ccScalarField.h>
 
-//Qt
-#include <QSettings>
-#include <QMainWindow>
-#include <algorithm>
+// qLASIO
+#include "../../IO/qLASIO/include/LasVlr.h"
 
-#include <LasVlr.h>
+// Qt
+#include <QMainWindow>
+#include <QSettings>
+
+// System
+#include <algorithm>
 
 ComputeOrthoWFDialog::ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent/*=nullptr*/)
 	: QDialog(parent)

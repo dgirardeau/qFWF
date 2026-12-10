@@ -17,10 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
-//CCLib
+// CCCoreLib
 #include <CCGeom.h>
 
-//system
+// System
 #include <limits>
 #include <vector>
 

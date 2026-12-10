@@ -17,10 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
-//Local
+// Local
 #include "FWFGrid.h"
 
-//qCC_db
+// qCC_db
 #include <ccWaveform.h>
 
 class ccPointCloud;

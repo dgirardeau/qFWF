@@ -17,24 +17,26 @@
 
 #include "PeakExtractionTools.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorInterface.h"
 
-//plugins
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qCC_db
+// qCC_db
 #include <ccPointCloud.h>
-#include <ccScalarField.h>
 #include <ccProgressDialog.h>
+#include <ccScalarField.h>
 
-//qPDALIO
+// qPDALIO
 #include "../../IO/qPDALIO/include/LASFields.h"
 
-//Qt
+// Qt
+#include <QAtomicInt>
 #include <QCoreApplication>
 #include <QMainWindow>
-#include <QAtomicInt>
+
+// System
 #include <memory>
 
 struct PeakInfo

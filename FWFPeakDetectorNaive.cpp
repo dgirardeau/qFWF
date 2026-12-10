@@ -17,7 +17,7 @@
 
 #include "FWFPeakDetectorNaive.h"
 
-//system
+// System
 #include <cassert>
 
 bool FWFPeakDetectorNaive::detectPeaks(	std::vector<Peak>& peakPositions,

@@ -17,21 +17,22 @@
 //#                                                                        #
 //##########################################################################
 
+// Local
+#include "FWFGrid.h"
+
+// Ui
 #include <ui_ComputeOrthoWFDialog.h>
 
-//Local
-#include "FWFGrid.h"
-#include "ccWaveform.h"
+// CCCoreLib
+#include <CCGeom.h>
 
-//Qt
+// qCC_db
+#include <ccBBox.h>
+#include <ccWaveform.h>
+
+// Qt
 #include <QDialog>
 #include <QSharedPointer>
-
-//qCC_db
-#include <ccBBox.h>
-
-//CCLib
-#include <CCGeom.h>
 
 class ccPointCloud;
 class ccProgressDialog;

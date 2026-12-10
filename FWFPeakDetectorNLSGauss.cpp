@@ -17,15 +17,15 @@
 
 #include "FWFPeakDetectorNLSGauss.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorNaive.h"
 
-//Eigen (for LM optimization)
+// Eigen (for LM optimization)
 #include <Eigen/Dense>
 #include <unsupported/Eigen/NonLinearOptimization>
 #include <unsupported/Eigen/NumericalDiff>
 
-//system
+// System
 #include <cassert>
 
 static const double s_penaltyK = 1000.0;

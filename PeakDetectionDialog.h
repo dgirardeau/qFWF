@@ -17,9 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_PeakDetectionDialog.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class PeakDetectionDialog : public QDialog, public Ui::PeakDetectionDialog

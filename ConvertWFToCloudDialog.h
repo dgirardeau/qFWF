@@ -17,9 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_ConvertWFToCloudDialog.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class ConvertWFToCloudDialog : public QDialog, public Ui::ConvertWFToCloudDialog

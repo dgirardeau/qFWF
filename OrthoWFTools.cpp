@@ -17,23 +17,25 @@
 
 #include "OrthoWFTools.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorInterface.h"
 
-//plugins
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qLASIO
-#include "LasDetails.h"
-
-//qCC_db
+// qCC_db
 #include <ccPointCloud.h>
-#include <ccScalarField.h>
 #include <ccProgressDialog.h>
+#include <ccScalarField.h>
 
-//Qt
+// qLASIO
+#include "../../IO/qLASIO/include/LasDetails.h"
+
+// Qt
 #include <QCoreApplication>
 #include <QMainWindow>
+
+// System
 #include <memory>
 
 #if defined(_OPENMP)

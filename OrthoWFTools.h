@@ -17,12 +17,12 @@
 //#                                                                        #
 //##########################################################################
 
-//Local
+// Local
 #include "FWFGrid.h"
 
-//qCC_db
-#include <ccWaveform.h>
+// qCC_db
 #include <ccBBox.h>
+#include <ccWaveform.h>
 
 class QWidget;
 class ccPointCloud;

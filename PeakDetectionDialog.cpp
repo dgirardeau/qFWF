@@ -17,7 +17,7 @@
 
 #include "PeakDetectionDialog.h"
 
-//Qt
+// Qt
 #include <QSettings>
 
 void PeakDetectionDialog::loadSettings()

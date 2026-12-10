@@ -20,7 +20,7 @@
 //qCC_db
 #include <ccWaveform.h>
 
-//Qt
+// Qt
 #include <QString>
 
 //System

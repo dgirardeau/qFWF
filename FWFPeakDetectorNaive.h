@@ -17,6 +17,7 @@
 //#                                                                        #
 //##########################################################################
 
+// Local
 #include "FWFPeakDetectorInterface.h"
 
 //! Naive peak detector

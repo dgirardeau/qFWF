@@ -16,12 +16,14 @@
 //##########################################################################
 
 #include "qFWFDisclaimerDlg.h"
-#include "ui_qFWFDisclaimerDlg.h"
 
-//qCC_plugins
+// Ui
+#include <ui_qFWFDisclaimerDlg.h>
+
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//Qt
+// Qt
 #include <QMainWindow>
 
 bool qFWFDisclaimerDlg::s_disclaimerAccepted = false;
