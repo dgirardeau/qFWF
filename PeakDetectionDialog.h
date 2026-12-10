@@ -17,9 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_PeakDetectionDialog.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class PeakDetectionDialog : public QDialog, public Ui::PeakDetectionDialog
@@ -27,7 +28,7 @@ class PeakDetectionDialog : public QDialog, public Ui::PeakDetectionDialog
 public:
 	
 	//! Default constructor
-	PeakDetectionDialog(QWidget* parent = 0)
+	PeakDetectionDialog(QWidget* parent = nullptr)
 		: QDialog(parent)
 		, Ui::PeakDetectionDialog()
 	{

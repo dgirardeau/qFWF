@@ -17,33 +17,39 @@
 
 #include "ComputeOrthoWFDialog.h"
 
-//local
-#include "OrthoWFTools.h"
-#include "FWFPeakDetectorNaive.h"
+// Local
 #include "FWFPeakDetectorNLSGauss.h"
+#include "FWFPeakDetectorNaive.h"
+#include "OrthoWFTools.h"
 #include "PeakDetectionDialog.h"
 
-//qCC
-#include <ccBoundingBoxEditorDlg.h>
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qCC_db
+// qCC
+#include <ccBoundingBoxEditorDlg.h>
+
+// qCC_db
 #include <ccPointCloud.h>
 #include <ccProgressDialog.h>
 #include <ccScalarField.h>
 
-//Qt
-#include <QSettings>
+// qLASIO
+#include "../../IO/qLASIO/include/LasVlr.h"
+
+// Qt
 #include <QMainWindow>
+#include <QSettings>
 
-#include <LasVlr.h>
+// System
+#include <algorithm>
 
-ComputeOrthoWFDialog::ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent/*=0*/)
+ComputeOrthoWFDialog::ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent/*=nullptr*/)
 	: QDialog(parent)
 	, Ui::ComputeOrthoWFDialog()
 	, m_app(app)
-	, m_cloud(0)
-	, m_bbEditorDlg(0)
+	, m_cloud(nullptr)
+	, m_bbEditorDlg(nullptr)
 {
 	setupUi(this);
 	bool showBoxAxes = true;
@@ -102,7 +108,7 @@ void ComputeOrthoWFDialog::saveSettings() const
 	settings.endGroup();
 }
 
-bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/*=0*/)
+bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/*=nullptr*/)
 {
 	m_cloud = cloud;
 	m_bbEditorDlg->setBaseBBox(ccBBox());
@@ -127,7 +133,7 @@ bool ComputeOrthoWFDialog::setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg/
 		if (!fwfBBox.isValid())
 		{
 			//process cancelled by the user
-			m_cloud = 0;
+			m_cloud = nullptr;
 			return false;
 		}
 
@@ -382,7 +388,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 	pdDlg.maxReturnCountSpinBox->setValue(s_maxReturnCount);
 	pdDlg.bpsComboBox->setCurrentIndex(s_bpsMode);
 	pdDlg.sampleCountSpinBox->setValue(s_numberOfSamples);
-	
+
 	if (!pdDlg.exec())
 	{
 		//process cancelled by the user
@@ -397,7 +403,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 	s_numberOfSamples = pdDlg.sampleCountSpinBox->value();
 
 	//peak detector
-	FWFPeakDetectorInterface* detector = 0;
+	FWFPeakDetectorInterface* detector = nullptr;
 	switch (s_peakDetectorIndex)
 	{
 	case 0:
@@ -435,11 +441,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 
 	//set the gain and offset automatically
 	descriptor.digitizerOffset = rangeMin;
-	if (descriptor.digitizerOffset > 0)
-	{
-		//auto-shift to 0
-		descriptor.digitizerOffset = 0;
-	}
+	descriptor.digitizerOffset = std::min<double>(descriptor.digitizerOffset, 0);
 	descriptor.digitizerGain = (rangeMax - descriptor.digitizerOffset) / (1 << descriptor.bitsPerSample);
 
 	//compute the right sampling rate
@@ -471,8 +473,7 @@ void ComputeOrthoWFDialog::exportToFWFCloud()
 																this,
 																m_app);
 
-	delete detector;
-	detector = 0;
+	detector = nullptr;
 
 	if (cloud)
 	{

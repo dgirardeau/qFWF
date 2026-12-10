@@ -17,6 +17,7 @@
 //#                                                                        #
 //##########################################################################
 
+// Qt
 #include <QDialog>
 
 class ccMainAppInterface;
@@ -30,7 +31,7 @@ class qFWFDisclaimerDlg : public QDialog
 {
 public:
     qFWFDisclaimerDlg(QWidget* parent = nullptr);
-    ~qFWFDisclaimerDlg();
+    ~qFWFDisclaimerDlg() override;
 
     static bool show(ccMainAppInterface* app);
 

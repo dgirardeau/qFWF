@@ -17,7 +17,7 @@
 //#                                                                        #
 //##########################################################################
 
-//qCC
+// CCPluginStub
 #include <ccStdPluginInterface.h>
 
 class ccPointCloud;

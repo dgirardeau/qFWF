@@ -17,12 +17,12 @@
 //#                                                                        #
 //##########################################################################
 
-//Local
+// Local
 #include "FWFGrid.h"
 
-//qCC_db
-#include <ccWaveform.h>
+// qCC_db
 #include <ccBBox.h>
+#include <ccWaveform.h>
 
 class QWidget;
 class ccPointCloud;
@@ -35,7 +35,7 @@ class OrthoWFTools
 public:
 
 	//! Computes the FWF points bounding-box
-	static ccBBox ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg = 0);
+	static ccBBox ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg = nullptr);
 
 	//! Computes the grid size
 	static Tuple3ui ComputeGridSize(const ccBBox& box, double hGridStep, double vGridStep);
@@ -43,7 +43,7 @@ public:
 	//! Converts a grid to a point cloud
 	static ccPointCloud* ConvertGridToGridCloud(const FWFGrid& grid,
 												double minVal = 0,
-												ccMainAppInterface* app = 0);
+												ccMainAppInterface* app = nullptr);
 
 	//! Converts a grid to a point cloud
 	static ccPointCloud* ConvertGridToFWFCloud(	const FWFGrid& grid,
@@ -51,7 +51,7 @@ public:
 												int maxReturnCount,
 												const WaveformDescriptor& descriptor,
 												double minVal = 0,
-												QWidget* parentWidget = 0,
-												ccMainAppInterface* app = 0);
+												QWidget* parentWidget = nullptr,
+												ccMainAppInterface* app = nullptr);
 
 };

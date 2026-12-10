@@ -17,13 +17,12 @@
 //#                                                                        #
 //##########################################################################
 
-//CCLib
+// CCCoreLib
 #include <CCGeom.h>
 
-//system
+// System
 #include <limits>
 #include <vector>
-#include <algorithm>
 
 class ccPointCloud;
 class QWidget;
@@ -50,8 +49,8 @@ template <typename T> struct FWFGridCellTpl
 //! Raster grid type
 struct FWFGrid
 {
-	typedef float ValueType;
-	typedef FWFGridCellTpl<ValueType> CellType;
+	using ValueType = float;
+	using CellType = FWFGridCellTpl<ValueType>;
 
 	//! Default constructor
 	FWFGrid()
@@ -59,7 +58,7 @@ struct FWFGrid
 		, m_minCorner(0, 0, 0)
 		, valid(false)
 	{}
-	
+
 	//! Destructor
 	virtual ~FWFGrid() { clear(); }
 
@@ -80,11 +79,11 @@ struct FWFGrid
 	bool project(	ccPointCloud* cloud,
 					double radius,
 					InterpolationMethod interpMethod,
-					QWidget* progressDialogParent = 0);
+					QWidget* progressDialogParent = nullptr);
 
 	//! Computes the max (mean) value
 	double computeMaxVal() const;
-	
+
 	//! Computes the range of (mean) values inside the grid
 	bool computeRange(ValueType& minVal, ValueType& maxVal) const;
 
@@ -108,10 +107,10 @@ struct FWFGrid
 		CCVector3d relativePos = CCVector3d::fromArray(P.u) - m_minCorner;
 
 		//DGM: we use the 'PixelIsArea' convention
-		return Tuple3i(	static_cast<int>(relativePos.x / m_steps.x + 0.5),
-						static_cast<int>(relativePos.y / m_steps.y + 0.5),
-						static_cast<int>(relativePos.z / m_steps.z + 0.5)
-					);
+		return {	static_cast<int>(relativePos.x / m_steps.x + 0.5),
+					static_cast<int>(relativePos.y / m_steps.y + 0.5),
+					static_cast<int>(relativePos.z / m_steps.z + 0.5)
+				};
 	}
 
 	//! Computes the position of the center of a given cell
@@ -146,7 +145,7 @@ struct FWFGrid
 	inline const CCVector3d& steps() const { return m_steps; }
 
 	//! Slice (XY)
-	typedef std::vector<CellType> Slice;
+	using Slice = std::vector<CellType>;
 
 	//! Returns a given slice
 	inline Slice& getSlice(size_t z) { return m_data[z]; }

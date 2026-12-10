@@ -17,16 +17,16 @@
 
 #include "FWFPeakDetectorNLSGauss.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorNaive.h"
 
-//Eigen (for LM optimization)
+// Eigen (for LM optimization)
 #include <Eigen/Dense>
 #include <unsupported/Eigen/NonLinearOptimization>
 #include <unsupported/Eigen/NumericalDiff>
 
-//system
-#include <assert.h>
+// System
+#include <cassert>
 
 static const double s_penaltyK = 1000.0;
 
@@ -44,11 +44,11 @@ static double PenaltyDeriv(double x)
 // Generic functor
 struct LM_GaussianMixtureFunctor
 {
-	typedef double Scalar;
+	using Scalar = double;
 
-	typedef Eigen::VectorXd InputType;
-	typedef Eigen::VectorXd ValueType;
-	typedef Eigen::MatrixXd JacobianType;
+	using InputType = Eigen::VectorXd;
+	using ValueType = Eigen::VectorXd;
+	using JacobianType = Eigen::MatrixXd;
 	enum {	InputsAtCompileTime = Eigen::Dynamic,
 			ValuesAtCompileTime = Eigen::Dynamic };
 
@@ -209,7 +209,7 @@ struct LM_GaussianMixtureFunctor
 		assert(fvec.size() == m_values.size());
 
 		fvec.setZero();
-		
+
 		//sum the gaussians for each sample
 		for (size_t pi = 0; pi < m_peakCount; ++pi)
 		{
@@ -221,7 +221,7 @@ struct LM_GaussianMixtureFunctor
 
 			double sigma2_2 = 2 * sigma * sigma;
 			//assert(sigma2_2 > 0);
-			
+
 			for (int s = 0; s < fvec.size(); ++s)
 			{
 				double x = s - mu;
@@ -298,7 +298,7 @@ bool FWFPeakDetectorNLSGauss::detectPeaks(	std::vector<Peak>& peakPositions,
 		//(approximate) position of the peak
 		int valueCount = static_cast<int>(values.size());
 		int index = std::min(static_cast<int>(peak.x), valueCount - 1);
-		
+
 		//use the real amplitude
 		peak.y = values[index];
 		if (peak.y > 0)
@@ -340,7 +340,7 @@ bool FWFPeakDetectorNLSGauss::detectPeaks(	std::vector<Peak>& peakPositions,
 				peak.sigma = std::max(peak.sigma, Peak::MinSigma());
 			}
 		}
-		
+
 		assert(peak.x >= 0);
 		peakPositions.push_back(peak);
 	}

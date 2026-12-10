@@ -17,23 +17,26 @@
 
 #include "OrthoWFTools.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorInterface.h"
 
-//plugins
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qLASIO
-#include "LasDetails.h"
-
-//qCC_db
+// qCC_db
 #include <ccPointCloud.h>
-#include <ccScalarField.h>
 #include <ccProgressDialog.h>
+#include <ccScalarField.h>
 
-//Qt
+// qLASIO
+#include "../../IO/qLASIO/include/LasDetails.h"
+
+// Qt
 #include <QCoreApplication>
 #include <QMainWindow>
+
+// System
+#include <memory>
 
 #if defined(_OPENMP)
 #include <omp.h>
@@ -45,14 +48,14 @@ Tuple3ui OrthoWFTools::ComputeGridSize(const ccBBox& box, double hGridStep, doub
 	{
 		assert(false);
 		//invalid box
-		return Tuple3ui(0, 0, 0);
+		return {0, 0, 0};
 	}
 
 	CCVector3d boxDiag = CCVector3d::fromArray(box.maxCorner().u) - CCVector3d::fromArray(box.minCorner().u);
 	if (boxDiag.x <= 0 || boxDiag.y <= 0 || boxDiag.z <= 0)
 	{
 		//invalid box
-		return Tuple3ui(0, 0, 0);
+		return {0, 0, 0};
 	}
 
 	//DGM: we now use the 'PixelIsArea' convention (the height value is computed at the grid cell center)
@@ -66,7 +69,7 @@ Tuple3ui OrthoWFTools::ComputeGridSize(const ccBBox& box, double hGridStep, doub
 
 ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 													double minVal/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	//count the number of valid cells
 	unsigned validCellCount = grid.countValidCells(minVal);
@@ -74,11 +77,11 @@ ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 	{
 		if (app)
 			app->dispToConsole(QString("Grid has no cell with a value above %1?!").arg(minVal), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	//create the cloud
-	ccPointCloud* cloud = 0;
+	ccPointCloud* cloud = nullptr;
 	{
 		cloud = new ccPointCloud("fwf_grid");
 		ccScalarField::Shared amplitudes = std::make_shared<ccScalarField>("Mean amplitude");
@@ -95,13 +98,13 @@ ccPointCloud* OrthoWFTools::ConvertGridToGridCloud(	const FWFGrid& grid,
 			if (app)
 				app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
 			delete cloud;
-			return 0;
+			return nullptr;
 		}
 
 		for (unsigned z = 0; z < grid.size().z; ++z)
 		{
 			const FWFGrid::Slice& slice = grid.getSlice(z);
-			const FWFGrid::CellType* _cell = &(slice[0]);
+			const FWFGrid::CellType* _cell = slice.data();
 
 			Tuple3i currentVoxel(0, 0, static_cast<int>(z));
 			for (unsigned y = 0; y < grid.size().y; ++y)
@@ -148,7 +151,7 @@ struct PeakInfo
 		: xy(-1)
 		, returnNumber(1)
 	{}
-	
+
 	PeakInfo(const FWFPeakDetectorInterface::Peak& p, int pos, uint8_t rn)
 		: peak(p)
 		, xy(pos)
@@ -165,8 +168,8 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 													int maxReturnCount,
 													const WaveformDescriptor& descriptor,
 													double minVal/*=0*/,
-													QWidget* parentWidget/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													QWidget* parentWidget/*=nullptr*/,
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	if (!detector)
 	{
@@ -175,7 +178,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 		assert(false);
 		return nullptr;
 	}
-	
+
 	//count the number of valid cells
 	unsigned validCellCount = grid.countValidCells(minVal);
 	if (validCellCount == 0)
@@ -198,7 +201,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 		unsigned sliceSize = grid.size().x * grid.size().y;
 
 		//progress dialog
-		QScopedPointer<ccProgressDialog> pDlg(0);
+		QScopedPointer<ccProgressDialog> pDlg(nullptr);
 		if (parentWidget)
 		{
 			pDlg.reset(new ccProgressDialog(false, parentWidget));
@@ -330,9 +333,9 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 			return nullptr;
 		}
 		detectedPeaks.resize(peakCount);
-		
+
 		//reserve memory for the points
-		cloud.reset(new ccPointCloud("Grid2FWF"));
+		cloud = std::make_unique<ccPointCloud>("Grid2FWF");
 		ccScalarField::Shared intensitySF = std::make_shared<ccScalarField>(LasNames::Intensity);
 		cloud->addScalarField(intensitySF);
 		ccScalarField::Shared returnNumberSF;
@@ -418,7 +421,7 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 			}
 
 			const FWFPeakDetectorInterface::Peak& peak = peakInfo.peak;
-			
+
 			//add the peak point
 			CCVector3d P = columnOrigin;
 			P.z -= peak.x * grid.steps().z;
@@ -580,16 +583,16 @@ ccPointCloud* OrthoWFTools::ConvertGridToFWFCloud(	const FWFGrid& grid,
 	return cloud.release();
 }
 
-ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*=0*/)
+ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*=nullptr*/)
 {
 	if (!cloud || !cloud->hasFWF())
 	{
 		assert(false);
-		return ccBBox();
+		return {};
 	}
 
 	//update the progress dialog
-	CCCoreLib::NormalizedProgress nProgress(pDlg, static_cast<unsigned>(cloud->size()));
+	CCCoreLib::NormalizedProgress nProgress(pDlg, cloud->size());
 	if (pDlg)
 	{
 		pDlg->setWindowTitle("FWF");
@@ -604,7 +607,7 @@ ccBBox OrthoWFTools::ComputeFWFBox(ccPointCloud* cloud, ccProgressDialog* pDlg/*
 		if (pDlg && !nProgress.oneStep())
 		{
 			//process cancelled by the user
-			return ccBBox();
+			return {};
 		}
 
 		const ccWaveformProxy& w = cloud->waveformProxy(pi);

@@ -4,7 +4,7 @@
 #include <ccPointCloud.h>
 #include <ccProgressDialog.h>
 
-//Qt
+// Qt
 #include <QCoreApplication>
 
 bool FWFGrid::init(	const Tuple3ui& size,
@@ -102,7 +102,7 @@ bool FWFGrid::getColumnValues(unsigned x, unsigned y, std::vector<double>& value
 			return false;
 		}
 	}
-	
+
 	unsigned posInSlice = x + y * m_size.x;
 	for (unsigned z = 0; z < m_size.z; ++z)
 	{
@@ -152,7 +152,7 @@ bool FWFGrid::computeRange(ValueType& minVal, ValueType& maxVal) const
 bool FWFGrid::project(ccPointCloud* cloud,
 						double radius,
 						InterpolationMethod interpMethod,
-						QWidget* progressDialogParent/*=0*/)
+						QWidget* progressDialogParent/*=nullptr*/)
 {
 	if (!cloud || !cloud->hasFWF())
 	{
@@ -161,7 +161,7 @@ bool FWFGrid::project(ccPointCloud* cloud,
 	}
 
 	//progress dialog
-	QScopedPointer<ccProgressDialog> pDlg(0);
+	QScopedPointer<ccProgressDialog> pDlg(nullptr);
 	if (progressDialogParent)
 	{
 		pDlg.reset(new ccProgressDialog(true, progressDialogParent));

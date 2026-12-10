@@ -17,21 +17,22 @@
 //#                                                                        #
 //##########################################################################
 
+// Local
+#include "FWFGrid.h"
+
+// Ui
 #include <ui_ComputeOrthoWFDialog.h>
 
-//Local
-#include "FWFGrid.h"
-#include "ccWaveform.h"
+// CCCoreLib
+#include <CCGeom.h>
 
-//Qt
+// qCC_db
+#include <ccBBox.h>
+#include <ccWaveform.h>
+
+// Qt
 #include <QDialog>
 #include <QSharedPointer>
-
-//qCC_db
-#include <ccBBox.h>
-
-//CCLib
-#include <CCGeom.h>
 
 class ccPointCloud;
 class ccProgressDialog;
@@ -44,12 +45,12 @@ class ComputeOrthoWFDialog : public QDialog, public Ui::ComputeOrthoWFDialog
 	Q_OBJECT
 
 public:
-	
+
 	//! Default constructor
-	ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent = 0);
+	ComputeOrthoWFDialog(ccMainAppInterface* app, QWidget* parent = nullptr);
 
 	//! Sets the associated cloud
-	bool setCloud(ccPointCloud* cloud, ccProgressDialog* progressDialog = 0);
+	bool setCloud(ccPointCloud* cloud, ccProgressDialog* pDlg = nullptr);
 
 	static void ResetVlrsUsingOnlyOneDescriptor(const ccPointCloud* src, ccPointCloud* dst, const WaveformDescriptor& descriptor);
 
@@ -82,7 +83,7 @@ protected: //members
 
 	//! Application interface
 	ccMainAppInterface* m_app;
-	
+
 	//! Associated cloud
 	ccPointCloud* m_cloud;
 

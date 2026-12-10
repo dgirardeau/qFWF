@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.15)
 
 option( INSTALL_QFWF_PLUGIN "Check to install the qFWF plugin" OFF )
 

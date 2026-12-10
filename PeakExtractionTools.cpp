@@ -17,24 +17,27 @@
 
 #include "PeakExtractionTools.h"
 
-//Local
+// Local
 #include "FWFPeakDetectorInterface.h"
 
-//plugins
+// CCPluginAPI
 #include <ccMainAppInterface.h>
 
-//qCC_db
+// qCC_db
 #include <ccPointCloud.h>
-#include <ccScalarField.h>
 #include <ccProgressDialog.h>
+#include <ccScalarField.h>
 
-//qPDALIO
+// qPDALIO
 #include "../../IO/qPDALIO/include/LASFields.h"
 
-//Qt
+// Qt
+#include <QAtomicInt>
 #include <QCoreApplication>
 #include <QMainWindow>
-#include <QAtomicInt>
+
+// System
+#include <memory>
 
 struct PeakInfo
 {
@@ -42,7 +45,7 @@ struct PeakInfo
 		: pointIndex(0)
 		, returnNumber(1)
 	{}
-	
+
 	PeakInfo(const FWFPeakDetectorInterface::Peak& p, unsigned index, uint8_t rn)
 		: peak(p)
 		, pointIndex(index)
@@ -58,22 +61,22 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 													FWFPeakDetectorInterface* detector,
 													int maxReturnCount,
 													double minVal/*=0*/,
-													ccMainAppInterface* app/*=0*/)
+													ccMainAppInterface* app/*=nullptr*/)
 {
 	if (!inputCloud || !detector)
 	{
 		if (app)
 			app->dispToConsole(QString("Internal error: invalid input").arg(minVal), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
 		assert(false);
-		return 0;
+		return nullptr;
 	}
-	
+
 	//number of points
 	if (inputCloud->size() == 0 || !inputCloud->hasFWF())
 	{
 		if (app)
 			app->dispToConsole(QString("Cloud has no associated FWF data!"), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	//output cloud
@@ -113,7 +116,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 			{
 				if (app)
 					app->dispToConsole(QString("Cloud has no valid FWF data?!"), ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-				return 0;
+				return nullptr;
 			}
 		}
 
@@ -122,7 +125,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		detectorParams.minIntensity = minVal;
 
 		//progress dialog
-		ccProgressDialog pDlg(app ? app->getMainWindow() : 0);
+		ccProgressDialog pDlg(app ? app->getMainWindow() : nullptr);
 		pDlg.setWindowTitle("Detecting new peaks");
 		pDlg.setAutoClose(false);
 		pDlg.setLabelText(QString("Waveforms: %1").arg(toProcess.size()));
@@ -198,12 +201,12 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		{
 			if (app)
 				app->dispToConsole("An error occurred", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-			return 0;
+			return nullptr;
 		}
 
 		detectedPeaks.resize(peakCount);
 
-		outputCloud.reset(new ccPointCloud(inputCloud->getName() + ".reprocessed"));
+		outputCloud = std::make_unique<ccPointCloud>(inputCloud->getName() + ".reprocessed");
 		ccScalarField::Shared intensitySF = std::make_shared<ccScalarField>(LAS_FIELD_NAMES[LAS_INTENSITY]);
 		outputCloud->addScalarField(intensitySF);
 		ccScalarField::Shared returnNumberSF;
@@ -218,7 +221,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 		{
 			if (app)
 				app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-			return 0;
+			return nullptr;
 		}
 
 		pDlg.setValue(0);
@@ -230,7 +233,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 			if (!nProgress.oneStep())
 			{
 				//process cancelled by the user
-				return 0;
+				return nullptr;
 			}
 			const FWFPeakDetectorInterface::Peak& peak = info.peak;
 
@@ -264,7 +267,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 
 		outputCloud->waveforms().shrink_to_fit();
 		outputCloud->shrinkToFit();
-		
+
 		outputCloud->setGlobalShift(inputCloud->getGlobalShift());
 		outputCloud->setGlobalScale(inputCloud->getGlobalScale());
 		outputCloud->setMetaData(inputCloud->metaData(), true);
@@ -284,7 +287,7 @@ ccPointCloud* PeakExtractionTools::ExtractNewPeaks(	const ccPointCloud* inputClo
 	{
 		if (app)
 			app->dispToConsole("Not enough memory", ccMainAppInterface::ERR_CONSOLE_MESSAGE);
-		return 0;
+		return nullptr;
 	}
 
 	return outputCloud.release();
